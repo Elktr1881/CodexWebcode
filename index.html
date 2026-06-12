@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkemaMudah — Editor Skematik Pemula</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="toolbar" aria-label="Toolbar utama">
+        <div class="brand">
+          <div class="brand-mark">⚡</div>
+          <div>
+            <h1>SkemaMudah</h1>
+            <p>Editor skematik sederhana untuk pemula</p>
+          </div>
+        </div>
+
+        <nav class="toolbar-actions" aria-label="Aksi dokumen">
+          <button class="tool-button" id="newProject" title="Mulai gambar baru">Baru</button>
+          <button class="tool-button" id="undoBtn" title="Batalkan aksi terakhir">Undo</button>
+          <button class="tool-button" id="wireTool" title="Klik pin pertama lalu pin tujuan untuk membuat wire">Wire</button>
+          <button class="tool-button ghost" id="fitView" title="Pusatkan canvas">Fit</button>
+        </nav>
+
+        <div class="export-menu" aria-label="Ekspor gambar">
+          <span>Export</span>
+          <button class="tool-button" data-export="png" title="Unduh gambar PNG">PNG</button>
+          <button class="tool-button" data-export="svg" title="Unduh gambar SVG">SVG</button>
+          <button class="tool-button" data-export="pdf" title="Gunakan dialog print untuk simpan PDF">PDF</button>
+          <button class="tool-button" data-export="json" title="Simpan data proyek JSON">JSON</button>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="Library komponen">
+        <div class="panel-heading">
+          <div>
+            <h2>Library</h2>
+            <p>Tarik komponen ke canvas</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input id="componentSearch" type="search" placeholder="Cari komponen..." aria-label="Cari komponen" />
+        </div>
+
+        <div class="component-list" id="componentList"></div>
+
+        <div class="beginner-card">
+          <strong>Tips pemula</strong>
+          <p>Arahkan mouse ke pin hingga menyala, lalu klik dua pin untuk membuat wire rapi.</p>
+        </div>
+      </aside>
+
+      <main class="workspace" aria-label="Area kerja editor">
+        <div class="canvas-toolbar">
+          <div class="mode-pill" id="modePill">Mode: Pilih & Geser</div>
+          <div class="canvas-help">Snap 20px aktif · Pin highlight aktif · Drag komponen dari kiri</div>
+        </div>
+
+        <section class="canvas-wrap" id="canvasWrap" aria-label="Canvas dengan grid">
+          <svg id="schematicCanvas" class="schematic-canvas" viewBox="0 0 1200 760" role="img" aria-label="Canvas skematik elektronika">
+            <defs>
+              <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e4e9f2" stroke-width="1" />
+              </pattern>
+              <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+                <rect width="100" height="100" fill="url(#smallGrid)" />
+                <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+              </pattern>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+              </filter>
+            </defs>
+            <rect width="1200" height="760" fill="url(#grid)" />
+            <g id="wireLayer"></g>
+            <g id="componentLayer"></g>
+            <g id="overlayLayer"></g>
+          </svg>
+        </section>
+      </main>
+
+      <aside class="properties" aria-label="Panel properties">
+        <div class="panel-heading">
+          <div>
+            <h2>Properties</h2>
+            <p id="propertiesHint">Pilih komponen atau wire</p>
+          </div>
+        </div>
+
+        <form id="propertiesForm" class="properties-form">
+          <div class="empty-state">
+            <div class="empty-icon">👆</div>
+            <h3>Belum ada pilihan</h3>
+            <p>Klik komponen di canvas untuk mengubah label, nilai, dan rotasi.</p>
+          </div>
+        </form>
+
+        <div class="warning-box" id="warningBox" role="status" aria-live="polite">
+          <strong>Warning sederhana</strong>
+          <p>Belum ada komponen. Tambahkan minimal satu komponen dari library.</p>
+        </div>
+      </aside>
+
+      <footer class="statusbar" aria-label="Status bar">
+        <div id="statusText">Siap. Drag komponen dari sidebar ke canvas.</div>
+        <div id="cursorText">Grid: 20px · Zoom: 100%</div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
